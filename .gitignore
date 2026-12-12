@@ -1,0 +1,21 @@
+# Build & Maven
+target/
+*.log
+
+# Python caches
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Generated user reports
+reports/
+
+# Local credentials (copy db.properties.example -> db.properties)
+src/main/resources/config/db.properties
+
+# IDE & OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
