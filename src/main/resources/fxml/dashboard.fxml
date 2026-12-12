@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.enterprise.enms.controller.DashboardController"
+            styleClass="root-pane">
+
+    <top>
+        <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="16">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Enterprise Network Management System (ENMS 2.0)" styleClass="header-title"/>
+                <Label text="Multi-Protocol Real Network Collectors · Hybrid AI Diagnosis · Packet Tracer Integration · MySQL" styleClass="header-subtitle"/>
+            </VBox>
+            <VBox alignment="CENTER_RIGHT" spacing="2">
+                <Label fx:id="activeRoleBadge" text="Role: Administrator" style="-fx-text-fill: #93c5fd; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                <Label fx:id="aiServiceBadge" text="AI Engine: Local Fallback" style="-fx-text-fill: #cbd5e1; -fx-font-size: 11px;"/>
+            </VBox>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox styleClass="sidebar" spacing="6" prefWidth="215">
+            <padding>
+                <Insets top="14" right="12" bottom="14" left="12"/>
+            </padding>
+            <Label text="MAIN" styleClass="sidebar-section"/>
+            <Button fx:id="navDashboardBtn" text="Dashboard" maxWidth="Infinity" onAction="#showDashboardView" styleClass="nav-button-active"/>
+            <Button fx:id="navTopologyBtn" text="Live Network Topology" maxWidth="Infinity" onAction="#showTopologyView" styleClass="nav-button"/>
+            <Button fx:id="navMonitoringBtn" text="Network Monitoring &amp; ISP" maxWidth="Infinity" onAction="#showMonitoringView" styleClass="nav-button"/>
+            <Button fx:id="navDevicesBtn" text="Devices &amp; Departments" maxWidth="Infinity" onAction="#showDevicesView" styleClass="nav-button"/>
+
+            <Label text="NETWORK MANAGEMENT" styleClass="sidebar-section"/>
+            <Button fx:id="navIpVlanBtn" text="IP &amp; VLAN Manager" maxWidth="Infinity" onAction="#showIpVlanView" styleClass="nav-button"/>
+
+            <Label text="INTELLIGENCE &amp; SECURITY" styleClass="sidebar-section"/>
+            <Button fx:id="navAiBtn" text="AI Network Assistant" maxWidth="Infinity" onAction="#showAiView" styleClass="nav-button"/>
+            <Button fx:id="navSecurityBtn" text="Security &amp; Incidents" maxWidth="Infinity" onAction="#showSecurityView" styleClass="nav-button"/>
+
+            <Label text="ADMINISTRATION" styleClass="sidebar-section"/>
+            <Button fx:id="navReportsBtn" text="Reports &amp; Export" maxWidth="Infinity" onAction="#showReportsView" styleClass="nav-button"/>
+            <Button fx:id="navAdminBtn" text="Users &amp; Audit" maxWidth="Infinity" onAction="#showAdminView" styleClass="nav-button"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane>
+            <padding>
+                <Insets top="14" right="18" bottom="14" left="18"/>
+            </padding>
+
+            <!-- 1. Dashboard View -->
+            <VBox fx:id="dashboardView" spacing="12">
+                <HBox spacing="12">
+                    <VBox styleClass="metric-card" HBox.hgrow="ALWAYS" spacing="4">
+                        <Label text="PTMP / SIMULATOR" styleClass="card-label"/>
+                        <Label fx:id="ptmpStateLabel" text="Not connected" styleClass="card-value"/>
+                        <Label fx:id="statusDetailLabel" text="Ready" styleClass="card-subtext" wrapText="true"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" prefWidth="140" spacing="4">
+                        <Label text="DEVICES" styleClass="card-label"/>
+                        <Label fx:id="deviceCountLabel" text="--" styleClass="card-value"/>
+                        <Label text="Discovered / DB" styleClass="card-subtext"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" prefWidth="140" spacing="4">
+                        <Label text="CONNECTIONS" styleClass="card-label"/>
+                        <Label fx:id="linkCountLabel" text="--" styleClass="card-value"/>
+                        <Label text="Wired + Wireless" styleClass="card-subtext"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" prefWidth="150" spacing="4">
+                        <Label text="AVAILABILITY" styleClass="card-label"/>
+                        <Label fx:id="availabilityLabel" text="--" styleClass="card-value"/>
+                        <Label fx:id="openAlertsLabel" text="Alerts: 0" styleClass="card-subtext"/>
+                    </VBox>
+                </HBox>
+
+                <VBox styleClass="panel" spacing="10">
+                    <Label text="Packet Tracer IPC (Secondary Lab) &amp; MySQL Persistence" styleClass="panel-title"/>
+                    <GridPane hgap="12" vgap="8">
+                        <Label text="Host:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="hostField" prefWidth="180" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="IPC Port:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="portField" prefWidth="100" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                        <Label text="ExApp ID:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="appIdField" prefWidth="180" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="ExApp Secret:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <PasswordField fx:id="secretField" prefWidth="150" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                    </GridPane>
+
+                    <HBox spacing="8">
+                        <Button text="Probe TCP" minWidth="-Infinity" onAction="#onProbeTcp" styleClass="secondary-button"/>
+                        <Button fx:id="connectButton" text="Connect PTMP" minWidth="-Infinity" onAction="#onConnectPtmp" styleClass="primary-button"/>
+                        <Button fx:id="fetchTopologyButton" text="Discover Topology" minWidth="-Infinity" onAction="#onFetchTopology" styleClass="primary-button"/>
+                        <Button fx:id="syncDbButton" text="Save to MySQL" minWidth="-Infinity" onAction="#onSyncDatabase" styleClass="secondary-button"/>
+                        <Button fx:id="loadDbButton" text="Load from MySQL" minWidth="-Infinity" onAction="#onLoadFromDatabase" styleClass="secondary-button"/>
+                        <Button fx:id="disconnectButton" text="Disconnect" minWidth="-Infinity" onAction="#onDisconnect" styleClass="secondary-button"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="4" VBox.vgrow="ALWAYS">
+                    <Label text="Activity &amp; Diagnostic Log" styleClass="panel-title"/>
+                    <TextArea fx:id="logArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" styleClass="log-area"/>
+                </VBox>
+            </VBox>
+
+            <!-- 2. Live Network Topology View -->
+            <VBox fx:id="topologyView" spacing="8" visible="false" managed="false">
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="panel">
+                    <Label text="Network Topology G=(V,E)" styleClass="panel-title"/>
+                    <Button text="Fit Screen" minWidth="-Infinity" onAction="#onResetZoomTopology" styleClass="secondary-button"/>
+                    <Button text="Zoom +" minWidth="-Infinity" onAction="#onZoomInTopology" styleClass="secondary-button"/>
+                    <Button text="Zoom -" minWidth="-Infinity" onAction="#onZoomOutTopology" styleClass="secondary-button"/>
+                    <CheckBox fx:id="coreLabelsOnlyCheck" text="Core Labels Only" selected="true" onAction="#onRefreshTopologyCanvas"/>
+                </HBox>
+                <HBox spacing="12" alignment="CENTER_LEFT" styleClass="legend-bar">
+                    <Label text="Legend:" styleClass="card-label"/>
+                    <Label text="● Router" style="-fx-text-fill: #2563eb; -fx-font-weight: bold;"/>
+                    <Label text="● Firewall" style="-fx-text-fill: #ea580c; -fx-font-weight: bold;"/>
+                    <Label text="● Switch" style="-fx-text-fill: #0d9488; -fx-font-weight: bold;"/>
+                    <Label text="● Server" style="-fx-text-fill: #7c3aed; -fx-font-weight: bold;"/>
+                    <Label text="● Wireless" style="-fx-text-fill: #0284c7; -fx-font-weight: bold;"/>
+                    <Label text="● IoT" style="-fx-text-fill: #16a34a; -fx-font-weight: bold;"/>
+                    <Label text="-- Wireless Link" style="-fx-text-fill: #0284c7; -fx-font-weight: bold;"/>
+                </HBox>
+                <ScrollPane fx:id="topologyScrollPane" pannable="true" VBox.vgrow="ALWAYS" styleClass="topology-canvas">
+                    <content>
+                        <Pane fx:id="topologyCanvas" style="-fx-background-color: #f8fafc;"/>
+                    </content>
+                </ScrollPane>
+                <HBox styleClass="panel" alignment="CENTER_LEFT">
+                    <Label fx:id="selectedNodeLabel" text="Click any node to inspect details and run downstream Impact Analysis." styleClass="card-subtext" wrapText="true"/>
+                </HBox>
+            </VBox>
+
+            <!-- 3. Real Network Monitoring & ISP View -->
+            <VBox fx:id="monitoringView" spacing="10" visible="false" managed="false">
+                <VBox styleClass="panel" spacing="8">
+                    <Label text="Real Network Protocol Collector (ICMP / TCP / SNMPv2c / SSH)" styleClass="panel-title"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="collectorHostField" promptText="Target Host/IP/URL" prefWidth="185"/>
+                        <ComboBox fx:id="collectorProtocolBox" prefWidth="135"/>
+                        <TextField fx:id="collectorPortField" promptText="Port/Community" prefWidth="145"/>
+                        <Button text="Run Collector" minWidth="-Infinity" onAction="#onRunProtocolCollector" styleClass="primary-button"/>
+                        <Button text="Check ISP Gateways" minWidth="-Infinity" onAction="#onCheckIspPaths" styleClass="secondary-button"/>
+                        <Button text="Local Adapters" minWidth="-Infinity" onAction="#onInspectLocalAdapters" styleClass="secondary-button"/>
+                    </HBox>
+                    <Label fx:id="collectorResultLabel" text="Ready to probe real network devices." styleClass="card-subtext"/>
+                </VBox>
+
+                <HBox spacing="12" VBox.vgrow="ALWAYS">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Department Device Distribution" styleClass="panel-title"/>
+                        <BarChart fx:id="deptBarChart" legendVisible="false" VBox.vgrow="ALWAYS">
+                            <xAxis><CategoryAxis label="Department"/></xAxis>
+                            <yAxis><NumberAxis label="Devices"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                    <VBox spacing="6" prefWidth="360">
+                        <Label text="ISP &amp; WAN Path Health" styleClass="panel-title"/>
+                        <TableView fx:id="ispTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colIspName" text="ISP" prefWidth="90"/>
+                                <TableColumn fx:id="colIspIp" text="Gateway" prefWidth="105"/>
+                                <TableColumn fx:id="colIspStatus" text="Status" prefWidth="65"/>
+                                <TableColumn fx:id="colIspLatency" text="Latency" prefWidth="85"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- 4. Devices & Departments View -->
+            <VBox fx:id="devicesView" spacing="10" visible="false" managed="false">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="deviceSearchField" promptText="Search device name or IP..." prefWidth="220"/>
+                    <ComboBox fx:id="categoryFilterBox" prefWidth="170"/>
+                    <ComboBox fx:id="departmentFilterBox" prefWidth="170"/>
+                </HBox>
+                <TableView fx:id="deviceTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colName" text="Device Name" prefWidth="150"/>
+                        <TableColumn fx:id="colCategory" text="Category" prefWidth="125"/>
+                        <TableColumn fx:id="colDepartment" text="Department" prefWidth="125"/>
+                        <TableColumn fx:id="colModel" text="Model" prefWidth="110"/>
+                        <TableColumn fx:id="colIp" text="Management IP" prefWidth="125"/>
+                        <TableColumn fx:id="colPower" text="Power" prefWidth="65"/>
+                        <TableColumn fx:id="colPorts" text="Ports" prefWidth="65"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- 5. IP & VLAN View -->
+            <VBox fx:id="ipVlanView" spacing="10" visible="false" managed="false">
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="panel">
+                    <Label text="IPv4 Validator:"/>
+                    <TextField fx:id="ipValidateField" promptText="e.g. 192.168.1.10" prefWidth="180"/>
+                    <Button text="Validate IPv4" minWidth="-Infinity" onAction="#onValidateIp" styleClass="secondary-button"/>
+                    <Label fx:id="ipValidateResultLabel" text=""/>
+                </HBox>
+                <Label text="IP Address Inventory" styleClass="panel-title"/>
+                <TableView fx:id="ipTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colIpDevice" text="Device" prefWidth="150"/>
+                        <TableColumn fx:id="colIpInterface" text="Interface" prefWidth="140"/>
+                        <TableColumn fx:id="colIpAddress" text="IPv4 Address" prefWidth="130"/>
+                        <TableColumn fx:id="colIpMask" text="Subnet Mask" prefWidth="130"/>
+                        <TableColumn fx:id="colIpAlloc" text="Allocation" prefWidth="90"/>
+                        <TableColumn fx:id="colIpDup" text="Duplicate?" prefWidth="90"/>
+                    </columns>
+                </TableView>
+                <Label text="VLAN Membership (Read-Only)" styleClass="panel-title"/>
+                <TableView fx:id="vlanTable" prefHeight="150">
+                    <columns>
+                        <TableColumn fx:id="colVlanId" text="VLAN ID" prefWidth="80"/>
+                        <TableColumn fx:id="colVlanName" text="VLAN Name" prefWidth="120"/>
+                        <TableColumn fx:id="colVlanDevice" text="Device" prefWidth="160"/>
+                        <TableColumn fx:id="colVlanInterface" text="Interface" prefWidth="150"/>
+                        <TableColumn fx:id="colVlanMode" text="Mode" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- 6. AI Network Assistant View -->
+            <VBox fx:id="aiView" spacing="10" visible="false" managed="false">
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="panel">
+                    <Label text="Hybrid 3-Layer AI Engine (Rules + ML Anomaly &amp; Forecast + Root Cause Diagnosis)" styleClass="panel-title"/>
+                    <Button text="Run AI Diagnosis" minWidth="-Infinity" onAction="#onRunAiDiagnosis" styleClass="primary-button"/>
+                    <Button text="Test ML Anomaly &amp; Forecast" minWidth="-Infinity" onAction="#onRunMlSample" styleClass="secondary-button"/>
+                </HBox>
+                <TextArea fx:id="aiOutputArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" styleClass="log-area"/>
+            </VBox>
+
+            <!-- 7. Security & Incidents View -->
+            <VBox fx:id="securityView" spacing="10" visible="false" managed="false">
+                <HBox spacing="12" alignment="CENTER_LEFT" styleClass="panel">
+                    <Label fx:id="riskScoreLabel" text="Security Risk Score: 0 / 100" styleClass="panel-title"/>
+                    <Button text="Run Monitoring Check" minWidth="-Infinity" onAction="#onRunMonitoringCheck" styleClass="primary-button"/>
+                    <Button text="Create Incident from Open Alerts" minWidth="-Infinity" onAction="#onCreateIncident" styleClass="secondary-button"/>
+                </HBox>
+                <TableView fx:id="alertTable" prefHeight="170">
+                    <columns>
+                        <TableColumn fx:id="colAlertDevice" text="Device" prefWidth="130"/>
+                        <TableColumn fx:id="colAlertType" text="Fault Type" prefWidth="135"/>
+                        <TableColumn fx:id="colAlertSeverity" text="Severity" prefWidth="85"/>
+                        <TableColumn fx:id="colAlertStatus" text="Status" prefWidth="85"/>
+                        <TableColumn fx:id="colAlertDesc" text="Description" prefWidth="310"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="12" VBox.vgrow="ALWAYS">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Security Snapshots (SHA-256)" styleClass="panel-title"/>
+                        <TableView fx:id="securityTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colSecDevice" text="Device" prefWidth="120"/>
+                                <TableColumn fx:id="colSecCategory" text="Category" prefWidth="105"/>
+                                <TableColumn fx:id="colSecIp" text="IP" prefWidth="105"/>
+                                <TableColumn fx:id="colSecHash" text="SHA-256" prefWidth="115"/>
+                                <TableColumn fx:id="colSecStatus" text="State" prefWidth="85"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                    <VBox spacing="4" prefWidth="340">
+                        <Label text="Incidents" styleClass="panel-title"/>
+                        <TableView fx:id="incidentTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colIncTitle" text="Title" prefWidth="160"/>
+                                <TableColumn fx:id="colIncSeverity" text="Severity" prefWidth="80"/>
+                                <TableColumn fx:id="colIncStatus" text="Status" prefWidth="85"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- 8. Reports & Export View -->
+            <VBox fx:id="reportsView" spacing="10" visible="false" managed="false">
+                <HBox spacing="10">
+                    <Button text="Generate Summary Report" minWidth="-Infinity" onAction="#onGenerateReport" styleClass="primary-button"/>
+                    <Button text="Export Inventory CSV" minWidth="-Infinity" onAction="#onExportCsv" styleClass="secondary-button"/>
+                    <Button text="Export Report PDF" minWidth="-Infinity" onAction="#onExportPdf" styleClass="secondary-button"/>
+                </HBox>
+                <TextArea fx:id="reportArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" styleClass="log-area"/>
+            </VBox>
+
+            <!-- 9. Users & Audit View -->
+            <VBox fx:id="adminView" spacing="10" visible="false" managed="false">
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="panel">
+                    <Label text="Active RBAC Role:"/>
+                    <ComboBox fx:id="roleSelectorBox" prefWidth="190" onAction="#onRoleChanged"/>
+                    <Label text="Permissions are enforced across Collectors, Incidents, DB Sync, and Reports." styleClass="card-subtext"/>
+                </HBox>
+                <Label text="Audit Trail (UTC)" styleClass="panel-title"/>
+                <TableView fx:id="auditTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colAuditTime" text="UTC Timestamp" prefWidth="170"/>
+                        <TableColumn fx:id="colAuditUser" text="User" prefWidth="100"/>
+                        <TableColumn fx:id="colAuditRole" text="Role" prefWidth="125"/>
+                        <TableColumn fx:id="colAuditAction" text="Action" prefWidth="135"/>
+                        <TableColumn fx:id="colAuditDetails" text="Details" prefWidth="250"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

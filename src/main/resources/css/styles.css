@@ -1,0 +1,113 @@
+.root-pane {
+    -fx-background-color: #f4f6f9;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.header-bar {
+    -fx-background-color: #16243b;
+}
+
+.header-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #b6c4d9;
+    -fx-font-size: 12px;
+}
+
+.sidebar {
+    -fx-background-color: #1f314d;
+}
+
+.sidebar-section {
+    -fx-text-fill: #8da2c0;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #c7d3e3;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 10 8 10;
+}
+
+.nav-button-active {
+    -fx-background-color: #2c4a73;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 4;
+}
+
+.metric-card, .panel {
+    -fx-background-color: #ffffff;
+    -fx-padding: 14;
+    -fx-background-radius: 6;
+    -fx-border-color: #dce3ec;
+    -fx-border-radius: 6;
+}
+
+.card-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.card-value {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.card-subtext {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+}
+
+.panel-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.primary-button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 4;
+}
+
+.secondary-button {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #1e293b;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 4;
+}
+
+.log-area {
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 12px;
+}
+
+.topology-canvas {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.legend-bar {
+    -fx-background-color: #ffffff;
+    -fx-padding: 6 12 6 12;
+    -fx-background-radius: 6;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 6;
+    -fx-font-size: 11px;
+}
+

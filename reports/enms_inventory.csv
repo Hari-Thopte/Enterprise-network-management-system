@@ -1,0 +1,88 @@
+Device Name,Category,Model,Department,Management IP,MAC,Power,Ports
+Router0,Router,2911,Infrastructure,172.16.0.1,0001.4280.6190,ON,4
+Router1,Router,2911,Infrastructure,192.168.1.2,0060.2f02.8ab4,ON,4
+ASA0,Firewall,5505,Infrastructure,192.168.1.1,00e0.f915.8916,ON,10
+ASA1,Firewall,5505,Infrastructure,192.168.2.1,00d0.ffe8.1290,ON,10
+Multilayer Switch1,Multilayer Switch,3560-24PS,Infrastructure,192.168.1.3,0060.3eab.b858,ON,30
+Switch3,Switch,2960-24TT,Unassigned,,0001.c933.dac3,ON,28
+Switch4,Switch,2960-24TT,Unassigned,,00e0.8fd5.4a94,ON,27
+Switch5,Switch,2960-24TT,Unassigned,,00e0.8fb9.8c47,ON,27
+Switch6,Switch,2960-24TT,Unassigned,,0010.114b.2ce6,ON,27
+Switch7,Switch,2960-24TT,Unassigned,,0030.f2e2.15e9,ON,27
+Switch8,Switch,2960-24TT,Unassigned,192.168.50.5,0060.7015.02d2,ON,28
+PC6,Desktop,PC-PT,Unassigned,192.168.50.80,0060.2f58.79c2,ON,2
+Printer3,Printer,Printer-PT,Public Relations,192.168.50.67,000b.beca.b537,ON,1
+IP Phone0,IP Phone,7960,Unassigned,,0001.c70b.b21d,ON,3
+IP Phone1,IP Phone,7960,Unassigned,,00d0.bcbe.c348,ON,3
+Smartphone2,IoT Device,SMARTPHONE-PT,Unassigned,192.168.50.72,0001.c976.b9a3,ON,3
+CopyPrinter3,Printer,Printer-PT,Public Relations,192.168.50.68,0030.f28d.4426,ON,1
+CopyTablet PC0,IoT Device,TabletPC-PT,Unassigned,192.168.50.40,000a.f396.734d,ON,2
+CopyPC6,Desktop,PC-PT,Unassigned,192.168.50.31,00e0.f997.1e6d,ON,2
+CopyIP Phone0,IP Phone,7960,Unassigned,,0000.0c91.87b5,ON,3
+CopyIP Phone1,IP Phone,7960,Unassigned,,0001.63aa.e916,ON,3
+CopyCopyPrinter3,Printer,Printer-PT,Public Relations,192.168.50.71,0003.e415.bb09,ON,1
+CopyCopyIP Phone1,IP Phone,7960,Unassigned,,0001.63ca.25d4,ON,3
+CopyCopyPC6,Desktop,PC-PT,Unassigned,192.168.50.41,00e0.b0ea.6797,ON,2
+CopyCopyIP Phone0,IP Phone,7960,Unassigned,,0002.4a7e.8a2e,ON,3
+CopyCopyPrinter3(1),Printer,Printer-PT,Public Relations,192.168.50.70,0001.9781.a549,ON,1
+CopyCopyIP Phone1(1),IP Phone,7960,Unassigned,,0006.2a3c.0c86,ON,3
+CopyCopyIP Phone0(1),IP Phone,7960,Unassigned,,0001.c902.9282,ON,3
+CopyCopyPrinter3(2),Printer,Printer-PT,Public Relations,192.168.50.69,00d0.581b.b90c,ON,1
+CopyCopyIP Phone1(2),IP Phone,7960,Unassigned,,0001.436a.6a9d,ON,3
+CopyCopyPC6(2),Desktop,PC-PT,Unassigned,192.168.50.51,000d.bdd4.7ea1,ON,2
+CopyCopyIP Phone0(2),IP Phone,7960,Unassigned,,0001.630e.6d11,ON,3
+Server0,Server,Server-PT,Infrastructure,192.168.50.82,0060.3eea.9377,ON,1
+Server1,Server,Server-PT,Infrastructure,192.168.50.81,00e0.f92b.9ac9,ON,1
+Server2,Server,Server-PT,Infrastructure,192.168.50.20,000a.4118.57b0,ON,1
+Router3,Router,2811,Infrastructure,192.168.50.3,0001.644c.d63b,ON,3
+Switch11,Switch,2960-24TT,Unassigned,,0001.4286.3a12,ON,27
+Server3,Server,Server-PT,Infrastructure,192.168.60.50,000c.cf39.cbc1,ON,1
+Server4,Server,Server-PT,Infrastructure,192.168.60.51,0060.4725.ddda,ON,1
+Server5,Server,Server-PT,Infrastructure,192.168.60.52,0001.c704.5dc0,ON,1
+Server6,Server,Server-PT,Infrastructure,192.168.60.53,00d0.bc88.2eb7,ON,1
+Server7,Server,Server-PT,Infrastructure,192.168.60.54,00d0.bcea.0e2d,ON,1
+Router5,Router,2911,Infrastructure,10.0.0.3,0060.4742.9678,ON,4
+Switch12,Switch,2960-24TT,Unassigned,,000b.beb0.962a,ON,27
+PC7,Desktop,PC-PT,Unassigned,10.0.0.4,00e0.f7c9.aae6,ON,2
+PC8,Desktop,PC-PT,Unassigned,10.0.0.5,0001.c774.5a21,ON,2
+Power Distribution Device0,Other,Power Distribution Device,Unassigned,,,ON,0
+Power Distribution Device1,Other,Power Distribution Device,Unassigned,,,ON,0
+Power Distribution Device2,Other,Power Distribution Device,Unassigned,,,ON,0
+Power Distribution Device3,Other,Power Distribution Device,Unassigned,,,ON,0
+Power Distribution Device4,Other,Power Distribution Device,Unassigned,,,ON,0
+Power Distribution Device5,Other,Power Distribution Device,Unassigned,,,ON,0
+Power Distribution Device6,Other,Power Distribution Device,Unassigned,,,ON,0
+Power Distribution Device7,Other,Power Distribution Device,Unassigned,,,ON,0
+Power Distribution Device8,Other,Power Distribution Device,Unassigned,,,ON,0
+Power Distribution Device9,Other,Power Distribution Device,Unassigned,,,ON,0
+Power Distribution Device10,Other,Power Distribution Device,Unassigned,,,ON,0
+Wireless LAN Controller0,Wireless Controller,WLC-PT,Infrastructure,192.168.50.2,0001.9743.63bd,ON,2
+Power Distribution Device11,Other,Power Distribution Device,Unassigned,,,ON,0
+Wireless LAN Controller3,Wireless Controller,WLC-PT,Infrastructure,192.168.50.6,000a.f367.3649,ON,2
+Laptop0,Laptop,Laptop-PT,Unassigned,192.168.50.10,00d0.d333.c9a0,ON,2
+Access Point0,Wireless AP,AccessPoint-PT,Unassigned,,0007.ecd1.3bee,ON,2
+Access Point3,Wireless AP,AccessPoint-PT,Unassigned,,00e0.b0b3.a273,ON,2
+Smartphone0,IoT Device,SMARTPHONE-PT,Unassigned,192.168.50.42,000d.bd2c.4c60,ON,3
+Access Point1,Wireless AP,AccessPoint-PT,Unassigned,,00d0.ff42.8260,ON,2
+Access Point2,Wireless AP,AccessPoint-PT,Unassigned,,0030.f272.7a21,ON,2
+Laptop1,Laptop,Laptop-PT,Unassigned,192.168.50.100,0060.3ea5.a5c5,ON,2
+Laptop2,Laptop,Laptop-PT,Unassigned,192.168.50.56,0090.2141.923d,ON,2
+Smartphone1,IoT Device,SMARTPHONE-PT,Unassigned,192.168.50.54,000d.bdd0.9d5b,ON,3
+Tablet PC0,IoT Device,TabletPC-PT,Unassigned,192.168.50.55,0007.ec59.2e15,ON,3
+PT-CyberObserver0,Server,CyberObserver,Infrastructure,192.168.50.74,0001.c996.c901,ON,2
+Data Historian0,Server,DataHistorianServer,Infrastructure,192.168.50.73,0002.17c9.e701,ON,2
+PT-Controller0,Server,NetworkController,Infrastructure,192.168.50.84,00d0.9710.6701,ON,2
+IoT0,IoT Device,Webcam,Unassigned,192.168.50.64,0001.9660.48db,ON,3
+IoT1,IoT Device,Webcam,Unassigned,192.168.50.58,0009.7c76.4ca1,ON,3
+IoT2,IoT Device,Webcam,Unassigned,192.168.50.66,00d0.d337.6a40,ON,3
+IoT4,IoT Device,Air Conditioner,Unassigned,192.168.50.61,0060.5cc1.c642,ON,2
+IoT5,IoT Device,Webcam,Unassigned,192.168.50.62,0090.2b74.c2c8,ON,3
+IoT6,IoT Device,Webcam,Unassigned,192.168.50.60,0090.0c43.095d,ON,3
+IoT7,IoT Device,Air Conditioner,Unassigned,192.168.50.65,000c.8513.1378,ON,2
+IoT8,IoT Device,Air Conditioner,Unassigned,192.168.50.59,00e0.a32c.1083,ON,2
+IoT9,IoT Device,Air Conditioner,Unassigned,192.168.50.77,00d0.bac4.3562,ON,2
+IoT10,IoT Device,Air Conditioner,Unassigned,192.168.50.63,0001.43d2.6792,ON,2
+Access Point4,Wireless AP,AccessPoint-PT,Unassigned,,0003.e45e.b44c,ON,2
+Multilayer Switch0,Multilayer Switch,3560-24PS,Infrastructure,192.168.50.4,0006.2ac2.d36b,ON,28
+Laptop3,Laptop,Laptop-PT,Unassigned,192.168.50.87,0007.ec4e.70de,ON,2
+Light Weight Access Point1,Wireless AP,3702i,Unassigned,192.168.50.88,0090.21c3.6701,ON,2
