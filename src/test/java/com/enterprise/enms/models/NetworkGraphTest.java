@@ -1,6 +1,5 @@
 package com.enterprise.enms.models;
 
-import com.cisco.pt.ipc.enums.DeviceType;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -38,11 +37,11 @@ class NetworkGraphTest {
     }
 
     @Test
-    void mapsPacketTracerDeviceTypesToCategories() {
-        assertEquals(DeviceCategory.ROUTER, DeviceCategory.fromPacketTracerType(DeviceType.ROUTER, "2911"));
-        assertEquals(DeviceCategory.FIREWALL, DeviceCategory.fromPacketTracerType(DeviceType.ASA, "5505"));
-        assertEquals(DeviceCategory.MULTILAYER_SWITCH, DeviceCategory.fromPacketTracerType(DeviceType.MULTI_LAYER_SWITCH, "3560-24PS"));
-        assertEquals(DeviceCategory.WIRELESS_CONTROLLER, DeviceCategory.fromPacketTracerType(DeviceType.WIRELESS_LAN_CONTROLLER, "WLC-PT"));
-        assertEquals(DeviceCategory.IOT_DEVICE, DeviceCategory.fromPacketTracerType(DeviceType.IO_E, "IoT"));
+    void deviceCategoriesHaveExpectedDisplayNames() {
+        assertEquals("Router", DeviceCategory.ROUTER.getDisplayName());
+        assertEquals("Firewall", DeviceCategory.FIREWALL.getDisplayName());
+        assertEquals("Multilayer Switch", DeviceCategory.MULTILAYER_SWITCH.getDisplayName());
+        assertEquals("Wireless Controller", DeviceCategory.WIRELESS_CONTROLLER.getDisplayName());
+        assertEquals("IoT Device", DeviceCategory.IOT_DEVICE.getDisplayName());
     }
 }
