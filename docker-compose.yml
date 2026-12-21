@@ -1,0 +1,54 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: enms-mysql
+    environment:
+      MYSQL_DATABASE: enterprise_network_db
+      MYSQL_USER: ${ENMS_DB_USER:-enms}
+      MYSQL_PASSWORD: ${ENMS_DB_PASSWORD:-enms_dev_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-enms_root_password}
+    expose:
+      - "3306"
+    volumes:
+      - enms_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai-service:
+    build:
+      context: ./ai-service
+    container_name: enms-ai-service
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  enms-app:
+    build:
+      context: .
+    container_name: enms-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+    environment:
+      DISPLAY: ${DISPLAY:-:99}
+      ENMS_PT_ENABLED: "false"
+      ENMS_DB_URL: "jdbc:mysql://mysql:3306/enterprise_network_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+      ENMS_DB_USER: ${ENMS_DB_USER:-enms}
+      ENMS_DB_PASSWORD: ${ENMS_DB_PASSWORD:-enms_dev_password}
+      ENMS_AI_URL: "http://ai-service:8000"
+      ENMS_VAULT_PASSPHRASE: ${ENMS_VAULT_PASSPHRASE:-change-me-in-production}
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+
+volumes:
+  enms_mysql_data:
