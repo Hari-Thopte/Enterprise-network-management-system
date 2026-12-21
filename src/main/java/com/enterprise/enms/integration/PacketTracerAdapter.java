@@ -4,6 +4,7 @@ import com.cisco.pt.IPAddress;
 import com.cisco.pt.MACAddress;
 import com.cisco.pt.ipc.IPCError;
 import com.cisco.pt.ipc.IPCFactory;
+import com.cisco.pt.ipc.enums.DeviceType;
 import com.cisco.pt.ipc.sim.Cable;
 import com.cisco.pt.ipc.sim.Device;
 import com.cisco.pt.ipc.sim.HostPort;
@@ -29,7 +30,7 @@ import java.util.Objects;
 /**
  * Simulator integration adapter wrapping the Cisco Packet Tracer IPC API.
  */
-public class PacketTracerAdapter {
+public class PacketTracerAdapter implements SimulatorGateway {
 
     private final PacketTracerConnection connection;
 
@@ -37,6 +38,12 @@ public class PacketTracerAdapter {
         this.connection = Objects.requireNonNull(connection, "connection must not be null");
     }
 
+    @Override
+    public boolean isAvailable() {
+        return true;
+    }
+
+    @Override
     public PtmpConnectionState getConnectionState() {
         return connection.getState();
     }
@@ -130,7 +137,7 @@ public class PacketTracerAdapter {
         String name = ptDevice.getName();
         String model = ptDevice.getModel();
         String rawType = ptDevice.getType() != null ? ptDevice.getType().name() : "UNKNOWN";
-        DeviceCategory category = DeviceCategory.fromPacketTracerType(ptDevice.getType(), model);
+        DeviceCategory category = mapPtDeviceType(ptDevice.getType(), model);
 
         NetworkDevice device = new NetworkDevice(uuid, name, model, rawType, category);
         device.setPowerOn(ptDevice.getPower());
@@ -351,6 +358,30 @@ public class PacketTracerAdapter {
     }
 
     private record PortEndpoint(String deviceName, NetworkInterface iface) {
+    }
+
+    private static DeviceCategory mapPtDeviceType(DeviceType ptType, String model) {
+        if (ptType == null) {
+            return DeviceCategory.OTHER;
+        }
+        return switch (ptType) {
+            case ROUTER -> DeviceCategory.ROUTER;
+            case SWITCH -> DeviceCategory.SWITCH;
+            case MULTI_LAYER_SWITCH, SWITCH3650 -> DeviceCategory.MULTILAYER_SWITCH;
+            case ASA, SECURITY_APPLIANCE -> DeviceCategory.FIREWALL;
+            case SERVER, EMBEDDED_SERVER, MERAKI_SERVER, NETWORK_CONTROLLER, CYBER_OBSERVER, DATA_HISTORIAN -> DeviceCategory.SERVER;
+            case PC -> DeviceCategory.DESKTOP;
+            case LAPTOP -> DeviceCategory.LAPTOP;
+            case PRINTER -> DeviceCategory.PRINTER;
+            case ACCESS_POINT, WIRELESS_ROUTER, WIRELESS_ROUTER_NEW_GENERATION,
+                 CISCO_ACCESS_POINT, EMBEDDED_CISCO_ACCESS_POINT, LIGHT_WEIGHT_ACCESS_POINT -> DeviceCategory.WIRELESS_AP;
+            case WIRELESS_LAN_CONTROLLER -> DeviceCategory.WIRELESS_CONTROLLER;
+            case IP_PHONE -> DeviceCategory.IP_PHONE;
+            case CLOUD -> DeviceCategory.CLOUD;
+            case IO_E, THING, MCU, SBC, MCUCOMPONENT, HOME_GATEWAY, PDA,
+                 TABLET_PC, WIRED_END_DEVICE, WIRELESS_END_DEVICE, PLC -> DeviceCategory.IOT_DEVICE;
+            default -> (model != null && model.toLowerCase().contains("asa")) ? DeviceCategory.FIREWALL : DeviceCategory.OTHER;
+        };
     }
 
     public record TopologySummary(int deviceCount, int linkCount, List<String> sampleDevices) {
