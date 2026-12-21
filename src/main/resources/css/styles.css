@@ -32,16 +32,24 @@
     -fx-background-color: transparent;
     -fx-text-fill: #c7d3e3;
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 8 10 8 10;
+    -fx-padding: 9 12 9 12;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: #ffffff;
 }
 
 .nav-button-active {
-    -fx-background-color: #2c4a73;
+    -fx-background-color: #2563eb;
     -fx-text-fill: #ffffff;
     -fx-font-weight: bold;
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 8 10 8 10;
-    -fx-background-radius: 4;
+    -fx-padding: 9 12 9 12;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
 }
 
 .metric-card, .panel {
@@ -79,15 +87,43 @@
     -fx-background-color: #2563eb;
     -fx-text-fill: #ffffff;
     -fx-font-weight: bold;
-    -fx-padding: 7 14 7 14;
-    -fx-background-radius: 4;
+    -fx-padding: 8 15 8 15;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1d4ed8;
 }
 
 .secondary-button {
     -fx-background-color: #e2e8f0;
     -fx-text-fill: #1e293b;
-    -fx-padding: 7 14 7 14;
-    -fx-background-radius: 4;
+    -fx-font-weight: 600;
+    -fx-padding: 8 15 8 15;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #cbd5e1;
+}
+
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dce3ec;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f8fafc;
+}
+
+.text-field, .password-field, .combo-box {
+    -fx-background-radius: 5;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5;
 }
 
 .log-area {
