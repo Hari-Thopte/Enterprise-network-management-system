@@ -1,0 +1,17 @@
+target/
+logs/
+config/
+reports/
+.git/
+.github/
+.vscode/
+.idea/
+.pytest_cache/
+**/__pycache__/
+*.log
+*.pta
+*.xml
+!pom.xml
+!src/**/logback.xml
+!src/**/*.fxml
+docs/
