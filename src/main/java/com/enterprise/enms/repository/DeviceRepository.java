@@ -23,7 +23,7 @@ import java.util.Objects;
 /**
  * Persists and queries network devices, interfaces, IP records, and connections.
  */
-public class DeviceRepository {
+public class DeviceRepository implements TopologyRepository {
 
     private final DatabaseConnection databaseConnection;
 
