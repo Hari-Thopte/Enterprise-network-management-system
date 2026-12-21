@@ -36,8 +36,9 @@
                 <Label text="Multi-Protocol Real Network Collectors · Hybrid AI Diagnosis · Packet Tracer Integration · MySQL" styleClass="header-subtitle"/>
             </VBox>
             <VBox alignment="CENTER_RIGHT" spacing="2">
-                <Label fx:id="activeRoleBadge" text="Role: Administrator" style="-fx-text-fill: #93c5fd; -fx-font-weight: bold; -fx-font-size: 12px;"/>
-                <Label fx:id="aiServiceBadge" text="AI Engine: Local Fallback" style="-fx-text-fill: #cbd5e1; -fx-font-size: 11px;"/>
+                <Label fx:id="activeRoleBadge" text="Role: Viewer" style="-fx-text-fill: #93c5fd; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                <Label fx:id="aiServiceBadge" text="AI Engine: Local Fallback" style="-fx-text-fill: #fbbf24; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <Label fx:id="systemHealthLabel" text="System Health: checking..." style="-fx-text-fill: #cbd5e1; -fx-font-size: 11px;"/>
             </VBox>
         </HBox>
     </top>
@@ -114,7 +115,7 @@
                     </GridPane>
 
                     <HBox spacing="8">
-                        <Button text="Probe TCP" minWidth="-Infinity" onAction="#onProbeTcp" styleClass="secondary-button"/>
+                        <Button fx:id="probeTcpButton" text="Probe TCP" minWidth="-Infinity" onAction="#onProbeTcp" styleClass="secondary-button"/>
                         <Button fx:id="connectButton" text="Connect PTMP" minWidth="-Infinity" onAction="#onConnectPtmp" styleClass="primary-button"/>
                         <Button fx:id="fetchTopologyButton" text="Discover Topology" minWidth="-Infinity" onAction="#onFetchTopology" styleClass="primary-button"/>
                         <Button fx:id="syncDbButton" text="Save to MySQL" minWidth="-Infinity" onAction="#onSyncDatabase" styleClass="secondary-button"/>
@@ -166,9 +167,9 @@
                         <TextField fx:id="collectorHostField" promptText="Target Host/IP/URL" prefWidth="185"/>
                         <ComboBox fx:id="collectorProtocolBox" prefWidth="135"/>
                         <TextField fx:id="collectorPortField" promptText="Port/Community" prefWidth="145"/>
-                        <Button text="Run Collector" minWidth="-Infinity" onAction="#onRunProtocolCollector" styleClass="primary-button"/>
-                        <Button text="Check ISP Gateways" minWidth="-Infinity" onAction="#onCheckIspPaths" styleClass="secondary-button"/>
-                        <Button text="Local Adapters" minWidth="-Infinity" onAction="#onInspectLocalAdapters" styleClass="secondary-button"/>
+                        <Button fx:id="runCollectorButton" text="Run Collector" minWidth="-Infinity" onAction="#onRunProtocolCollector" styleClass="primary-button"/>
+                        <Button fx:id="checkIspButton" text="Check ISP Gateways" minWidth="-Infinity" onAction="#onCheckIspPaths" styleClass="secondary-button"/>
+                        <Button fx:id="localAdaptersButton" text="Local Adapters" minWidth="-Infinity" onAction="#onInspectLocalAdapters" styleClass="secondary-button"/>
                     </HBox>
                     <Label fx:id="collectorResultLabel" text="Ready to probe real network devices." styleClass="card-subtext"/>
                 </VBox>
@@ -260,8 +261,9 @@
             <VBox fx:id="securityView" spacing="10" visible="false" managed="false">
                 <HBox spacing="12" alignment="CENTER_LEFT" styleClass="panel">
                     <Label fx:id="riskScoreLabel" text="Security Risk Score: 0 / 100" styleClass="panel-title"/>
-                    <Button text="Run Monitoring Check" minWidth="-Infinity" onAction="#onRunMonitoringCheck" styleClass="primary-button"/>
-                    <Button text="Create Incident from Open Alerts" minWidth="-Infinity" onAction="#onCreateIncident" styleClass="secondary-button"/>
+                    <Button fx:id="runMonitoringButton" text="Run Monitoring Check" minWidth="-Infinity" onAction="#onRunMonitoringCheck" styleClass="primary-button"/>
+                    <Button fx:id="ackAlertButton" text="Acknowledge Selected Alert" minWidth="-Infinity" onAction="#onAcknowledgeAlert" styleClass="secondary-button"/>
+                    <Button fx:id="createIncidentButton" text="Create Incident from Open Alerts" minWidth="-Infinity" onAction="#onCreateIncident" styleClass="secondary-button"/>
                 </HBox>
                 <TableView fx:id="alertTable" prefHeight="170">
                     <columns>
@@ -311,9 +313,10 @@
             <!-- 9. Users & Audit View -->
             <VBox fx:id="adminView" spacing="10" visible="false" managed="false">
                 <HBox spacing="10" alignment="CENTER_LEFT" styleClass="panel">
-                    <Label text="Active RBAC Role:"/>
-                    <ComboBox fx:id="roleSelectorBox" prefWidth="190" onAction="#onRoleChanged"/>
-                    <Label text="Permissions are enforced across Collectors, Incidents, DB Sync, and Reports." styleClass="card-subtext"/>
+                    <Label fx:id="sessionUserLabel" text="Signed in as: --" styleClass="panel-title"/>
+                    <Button text="Sign Out" minWidth="-Infinity" onAction="#onSignOut" styleClass="secondary-button"/>
+                    <Button text="Refresh System Health" minWidth="-Infinity" onAction="#onRefreshSystemHealth" styleClass="secondary-button"/>
+                    <Label text="RBAC permissions are enforced from your authenticated session." styleClass="card-subtext"/>
                 </HBox>
                 <Label text="Audit Trail (UTC)" styleClass="panel-title"/>
                 <TableView fx:id="auditTable" VBox.vgrow="ALWAYS">
