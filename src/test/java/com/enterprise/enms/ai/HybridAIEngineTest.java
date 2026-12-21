@@ -65,5 +65,36 @@ class HybridAIEngineTest {
         assertTrue(resp.requiresHumanApproval());
         assertFalse(resp.probableCauses().isEmpty());
         assertTrue(resp.probableCauses().get(0).cause().contains("Multilayer Switch1"));
+        assertTrue(resp.probableCauses().get(0).evidence().stream().anyMatch(e -> e.contains("Topology correlation")));
+    }
+
+    @Test
+    void aiDiagnosticScoresUnreachableCoreUpstreamAcrossTwoHops() {
+        NetworkGraph graph = new NetworkGraph();
+        NetworkDevice coreRouter = new NetworkDevice("r0", "CoreRouter", "2911", "ROUTER", DeviceCategory.ROUTER);
+        coreRouter.setPowerOn(false);
+        NetworkDevice sw1 = new NetworkDevice("s1", "Switch1", "2960", "SWITCH", DeviceCategory.SWITCH);
+        NetworkDevice pc1 = new NetworkDevice("p1", "PC1", "PC-PT", "PC", DeviceCategory.DESKTOP);
+        NetworkDevice pc2 = new NetworkDevice("p2", "PC2", "PC-PT", "PC", DeviceCategory.DESKTOP);
+
+        graph.addDevice(coreRouter);
+        graph.addDevice(sw1);
+        graph.addDevice(pc1);
+        graph.addDevice(pc2);
+        graph.addConnection(new NetworkConnection("c1", "CoreRouter", "Gi0/0", "Switch1", "Gi0/1", "ETHERNET", false));
+        graph.addConnection(new NetworkConnection("c2", "Switch1", "Fa0/1", "PC1", "Fa0", "ETHERNET", true));
+        graph.addConnection(new NetworkConnection("c3", "Switch1", "Fa0/2", "PC2", "Fa0", "ETHERNET", true));
+
+        List<NetworkAlert> alerts = List.of(
+                new NetworkAlert("PC1", "Device unreachable", NetworkAlert.Severity.HIGH, "Timeout"),
+                new NetworkAlert("PC2", "Device unreachable", NetworkAlert.Severity.HIGH, "Timeout")
+        );
+
+        AIDiagnosticService diag = new AIDiagnosticService(null);
+        AIResponse resp = diag.diagnoseCurrentState(graph, alerts);
+        AIResponse.ProbableCause cause = resp.probableCauses().get(0);
+        assertTrue(cause.cause().contains("CoreRouter"));
+        assertTrue(cause.confidence().startsWith("high"));
+        assertTrue(cause.evidence().stream().anyMatch(e -> e.contains("blast radius")));
     }
 }
