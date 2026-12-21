@@ -12,6 +12,10 @@ public interface NetworkCollector {
 
     String getProtocolName();
 
+    default int defaultTimeoutMs() {
+        return 2500;
+    }
+
     CollectorResult collect(String targetHost, Map<String, String> options);
 
     record CollectorResult(
