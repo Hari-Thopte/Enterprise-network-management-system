@@ -19,18 +19,21 @@ final class AiDiagnosticsPresenter {
         StringBuilder sb = new StringBuilder();
         sb.append("=== HYBRID AI ROOT CAUSE DIAGNOSIS ===").append(System.lineSeparator());
         sb.append("Engine: ").append(resp.engineSource()).append(System.lineSeparator());
-        sb.append("Requires Human Approval: ").append(resp.requiresHumanApproval())
+        sb.append("Human-in-the-Loop Approval Required: ")
+                .append(resp.requiresHumanApproval() ? "Yes (Advisory Only)" : "No")
                 .append(System.lineSeparator()).append(System.lineSeparator());
 
         for (AIResponse.ProbableCause pc : resp.probableCauses()) {
-            sb.append("Probable Cause [").append(pc.confidence()).append("]: ")
+            sb.append("Probable Cause [Confidence: ").append(pc.confidence()).append("]: ")
                     .append(pc.cause()).append(System.lineSeparator());
-            sb.append("Evidence:").append(System.lineSeparator());
+            sb.append("Evidence Chain:").append(System.lineSeparator());
+            int step = 1;
             for (String ev : pc.evidence()) {
-                sb.append("  - ").append(ev).append(System.lineSeparator());
+                sb.append("  ").append(step++).append(". ").append(ev).append(System.lineSeparator());
             }
+            sb.append(System.lineSeparator());
         }
-        sb.append(System.lineSeparator()).append("Recommended Actions:").append(System.lineSeparator());
+        sb.append("Recommended Next Steps:").append(System.lineSeparator());
         for (String act : resp.recommendedActions()) {
             sb.append("  * ").append(act).append(System.lineSeparator());
         }
