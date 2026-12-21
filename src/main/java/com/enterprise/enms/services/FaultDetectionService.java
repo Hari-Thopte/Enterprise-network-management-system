@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * Threshold-based fault detection and alert lifecycle service.
  */
-public class FaultDetectionService {
+public class FaultDetectionService implements FaultMonitor {
 
     private final int failureThreshold;
     private final List<NetworkAlert> alerts = new ArrayList<>();
@@ -98,6 +98,14 @@ public class FaultDetectionService {
                 }
             }
         }
+    }
+
+    public synchronized boolean acknowledgeAlert(NetworkAlert alert) {
+        if (alert == null || alert.getStatus() != NetworkAlert.Status.OPEN) {
+            return false;
+        }
+        alert.acknowledge();
+        return true;
     }
 
     public synchronized void resolveDeviceAlerts(String deviceName) {
