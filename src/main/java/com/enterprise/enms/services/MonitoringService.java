@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * Tracks device availability checks and calculates availability percentages.
  */
-public class MonitoringService {
+public class MonitoringService implements NetworkMonitor {
 
     private final Map<String, Integer> consecutiveFailures = new HashMap<>();
     private final Map<String, Boolean> lastStatus = new HashMap<>();
