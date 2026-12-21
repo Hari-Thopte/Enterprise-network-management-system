@@ -1,6 +1,7 @@
 # Build & Maven
 target/
 *.log
+logs/
 
 # Python caches
 .pytest_cache/
@@ -12,6 +13,9 @@ reports/
 
 # Local credentials (copy db.properties.example -> db.properties)
 src/main/resources/config/db.properties
+config/vault.key
+config/vault.store
+.env
 
 # IDE & OS
 .vscode/
